@@ -12,15 +12,20 @@ while true; do
 	buf+=$(cat /sys/class/power_supply/BAT0/status)
 	buf+=' | '
 	buf+=$(date +'%Y-%m-%d %H:%M')
+	# generate main status bar
 	echo "$buf" | \
 		magick -background black -font Liberation-Mono-Bold \
 		-fill "#ffd700" -pointsize 16 label:@- \
 		-rotate 270 -extent 1440x900 \
-		~/bar/bar.png
+		~/bg/bg.png
+	# add notes to background
 	cat ~/notes.txt | \
-		magick ~/bar/bar.png -background black -font Liberation-Mono-Bold \
-		-size 1408x -fill "#ffd700" -pointsize 16 caption:@- -geometry +32+0 \
-		-composite ~/bar/bar.png
-	swww img ~/bar/bar.png -t none
+		magick ~/bg/bg.png -background black -font Liberation-Mono-Bold \
+		-size 1000x -fill "#ffd700" -pointsize 16 caption:@- -geometry +32+0 \
+		-composite ~/bg/bg.png
+	# put clownpiece in the corner
+	magick ~/bg/bg.png ~/clownpiece.png -geometry +1110+390 -composite ~/bg/bg.png
+	# refresh
+	swww img ~/bg/bg.png -t none
 	sleep 30;
 done
