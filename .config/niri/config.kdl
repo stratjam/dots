@@ -28,9 +28,9 @@ layout {
     focus-ring {
         width 4
 
-        active-color "#7fc8ff"
+        active-color "#ba55d3"
 
-        inactive-color "#505050"
+        inactive-color "#663399"
     }
 
     border {
@@ -38,7 +38,13 @@ layout {
     }
 
     struts {
+	    left 16
     }
+}
+
+switch-events {
+    lid-close { spawn "swaylock"; }
+    lid-open { spawn "swaylock"; }
 }
 
 gestures {
@@ -50,6 +56,8 @@ gestures {
 prefer-no-csd
 
 spawn-at-startup "mako"
+spawn-at-startup "swww-daemon"
+spawn-at-startup "~/bar/bar.sh"
 
 hotkey-overlay {
     skip-at-startup
@@ -59,8 +67,8 @@ screenshot-path "~/screenshot_%Y-%m-%d_%H-%M-%S.png"
 
 binds {
     Mod+Return { spawn "foot"; }
-    Mod+D { spawn "fuzzel"; }
-    XF86LaunchB { spawn "fuzzel"; }
+    Mod+D { spawn-sh "fuzzel -fmonospace100-24 -b000000ff -tba55d3ff -B0 -r0 -Sffd700ff -sba55d3ff --prompt-color=ffd700ff -I -l8 -x36 -y24"; }
+    XF86LaunchB { spawn-sh "fuzzel -fmonospace100-24 -b000000ff -tba55d3ff -B0 -r0 -Sffd700ff -sba55d3ff --prompt-color=ffd700ff -I -l8 -x36 -y24"; }
     Mod+B { spawn "helium-browser"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
