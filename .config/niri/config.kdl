@@ -67,8 +67,8 @@ screenshot-path "~/screenshot_%Y-%m-%d_%H-%M-%S.png"
 
 binds {
     Mod+Return { spawn "foot"; }
-    Mod+D { spawn-sh "fuzzel -fmonospace100-24 -b000000ff -tba55d3ff -B0 -r0 -Sffd700ff -sba55d3ff --prompt-color=ffd700ff -I -l8 -x36 -y24"; }
-    XF86LaunchB { spawn-sh "fuzzel -fmonospace100-24 -b000000ff -tba55d3ff -B0 -r0 -Sffd700ff -sba55d3ff --prompt-color=ffd700ff -I -l8 -x36 -y24"; }
+    Mod+D { spawn "fuzzel"; }
+    XF86LaunchB { spawn "fuzzel"; }
     Mod+B { spawn "helium-browser"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
