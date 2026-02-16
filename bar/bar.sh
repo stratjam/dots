@@ -11,8 +11,8 @@ while true; do
 	buf+='% '
 	buf+=$(cat /sys/class/power_supply/BAT0/status)
 	buf+=' | '
-	buf+=$(date +'%Y-%m-%d %X')
+	buf+=$(date +'%Y-%m-%d %H:%M')
 	echo "$buf" | magick -background black -font Liberation-Mono-Bold -fill "#ffd700" -pointsize 16 label:@- -rotate 270 -extent 1440x900 ~/bar/bar.png
 	swww img ~/bar/bar.png -t none
-	sleep 1;
+	sleep 30;
 done
