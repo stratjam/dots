@@ -21,7 +21,7 @@ while true; do
 	# add notes to background
 	cat ~/notes.txt | \
 		magick ~/bg/bg.png -background black -font Liberation-Mono-Bold \
-		-size 1000x -fill "#ffd700" -pointsize 16 caption:@- -geometry +32+0 \
+		-size 1000x -fill "#ffd700" -pointsize 16 caption:@- -geometry +32+16 \
 		-composite ~/bg/bg.png
 	# put clownpiece in the corner
 	magick ~/bg/bg.png ~/clownpiece.png -geometry +1110+390 -composite ~/bg/bg.png
