@@ -1,0 +1,20 @@
+font=monospace 16
+format=<b>%a:</b> %s\n%b
+sort=-time
+layer=overlay
+anchor=top-right
+background-color=#000000
+margin=4
+padding=8,8,8
+border-size=4
+border-color=#ba55d3
+max-icon-size=64
+default-timeout=15000
+ignore-timeout=1
+
+[urgency=normal]
+border-color=#ba55d3
+
+[urgency=high]
+border-color=#ffd700
+default-timeout=0
