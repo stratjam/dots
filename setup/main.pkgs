@@ -16,6 +16,7 @@ git
 helium-browser
 imagemagick
 irssi
+jq
 ldns
 less
 libnotify
@@ -24,6 +25,7 @@ mako
 man-db
 man-pages
 neovim
+netcat-openbsd
 niri
 openrc
 openssh
@@ -41,4 +43,5 @@ wev
 wireplumber-openrc
 wl-clipboard
 wpa_supplicant
+xorg-xhost
 xwayland-satellite

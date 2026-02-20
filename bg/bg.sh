@@ -1,31 +1,46 @@
 #!/bin/bash
 
+WIDTH=1440
+HEIGHT=900
+NOTEWIDTH=1000
+NOTEX=32
+STATWIDTH=376
+STATX=1048
+
 while true; do
-	buf=$(ip addr | grep '^[0-9]*:' | tail -n 1 | awk '{ print $2 }')
-	buf+=' '
-	buf+=$(ip addr | grep 'inet ' | tail -n 1 | awk '{ print $2 }')
-	buf+=' | '
-	buf+=$(free -h | awk 'FNR == 2 { print $3 }')
-	buf+=' | '
-	buf+=$(($(cat /sys/class/power_supply/BAT0/charge_now) * 100 / $(cat /sys/class/power_supply/BAT0/charge_full)));
-	buf+='% '
-	buf+=$(cat /sys/class/power_supply/BAT0/status)
-	buf+=' | '
-	buf+=$(date +'%Y-%m-%d %H:%M')
 	# generate main status bar
-	echo "$buf" | \
+	echo "$(ip addr | grep '^[0-9]*:' | tail -n 1 | awk '{ print $2 }') $(ip addr | grep 'inet ' | tail -n 1 | awk '{ print $2 }') | $(free -h | awk 'FNR == 2 { print $3 }') | $(($(cat /sys/class/power_supply/BAT0/charge_now) * 100 / $(cat /sys/class/power_supply/BAT0/charge_full)))% $(cat /sys/class/power_supply/BAT0/status) | $(date +'%Y-%m-%d %H:%M')" | \
 		magick -background black -font Liberation-Mono-Bold \
 		-fill "#ffd700" -pointsize 16 label:@- \
-		-rotate 270 -extent 1440x900 \
-		~/bg/bg.png
+		-rotate 270 -extent ${WIDTH}x${HEIGHT} \
+		/tmp/$USER-bg.png
 	# add notes to background
 	cat ~/notes.txt | \
-		magick ~/bg/bg.png -background black -font Liberation-Mono-Bold \
-		-size 1000x -fill "#ffd700" -pointsize 16 caption:@- -geometry +32+16 \
-		-composite ~/bg/bg.png
+		magick /tmp/$USER-bg.png -background black -font Liberation-Mono-Bold \
+		-size ${NOTEWIDTH}x -fill "#ffd700" -pointsize 16 caption:@- -geometry +${NOTEX}+16 \
+		-composite /tmp/$USER-bg.png
+	# minecraft server statuses
+	STAT=""
+	while read -r LINE || [ -n "${LINE}" ]; do
+		read -r -a SERV <<<"$LINE"
+		ADDR=${SERV[0]}
+		ADDRSIZE=${#ADDR}
+		PORT=${SERV[1]}
+
+		STAT+=$(printf "$(printf '\\x%x\\x00\\x86\\x06\\x%x%s\\x%x\\x%x\\x01\\x01\\x00' $(($ADDRSIZE + 7)) $ADDRSIZE $ADDR) $(($PORT >> 8)) $(($PORT & 0xff)))" | \
+			nc -N -w5 $ADDR $PORT | grep -ao '{.*' | \
+			jq -r '.version.name, .players.online, .players.max, .description.text' | \
+			sed 's/§.//g' | \
+			awk '{ printf $0; cnt+=1; if (cnt == 1) { printf " - " } else if (cnt == 2) { printf " / " } else { printf "\n" } }' | \
+			(grep ^ || echo "$ADDR Unreachable"))$'\n\n'
+	done < ~/bg/servers.txt
+	echo "$STAT" | \
+		magick /tmp/$USER-bg.png -background black -font Liberation-Mono-Bold \
+		-size ${STATWIDTH}x -fill "#ffd700" -pointsize 16 caption:@- -geometry +${STATX}+16 \
+		-composite /tmp/$USER-bg.png
 	# put clownpiece in the corner
-	magick ~/bg/bg.png ~/clownpiece.png -geometry +1110+390 -composite ~/bg/bg.png
+	magick /tmp/$USER-bg.png ~/clownpiece.png -geometry +1110+390 -composite /tmp/$USER-bg.png
 	# refresh
-	swww img ~/bg/bg.png -t none
+	swww img /tmp/$USER-bg.png -t none
 	sleep 30;
 done
