@@ -38,7 +38,7 @@ layout {
     }
 
     struts {
-	    left 16
+	    top 20
     }
 }
 
@@ -57,11 +57,24 @@ prefer-no-csd
 
 spawn-at-startup "mako"
 spawn-at-startup "swww-daemon"
-spawn-at-startup "~/bg/bg.sh"
-spawn-sh-at-startup "xhost +si:localuser:root"
+spawn-sh-at-startup "foot -a'statusbar' ~/status/status.sh"
 
 hotkey-overlay {
     skip-at-startup
+}
+
+window-rule {
+    match app-id="statusbar"
+    open-floating true
+    open-focused false
+    min-width 1440
+    max-width 1440
+    min-height 20
+    max-height 20
+    focus-ring {
+        off
+    }
+    default-floating-position x=0 y=0 relative-to="top-left"
 }
 
 screenshot-path "~/screenshot_%Y-%m-%d_%H-%M-%S.png"

@@ -1,0 +1,9 @@
+# mc nick ip/domain port
+# ping nick ip/domain
+# http nick protocol://ip/domain:port
+mc jamjar mc.jamjar.ws 25565
+mc mconline minecraftonline.com 25565
+mc mc54 192.168.48.54 25565
+mc mc53 192.168.48.53 25565
+ping desktop 192.168.48.120
+http google.com https://google.com/
