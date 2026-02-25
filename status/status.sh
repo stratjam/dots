@@ -1,12 +1,17 @@
 #!/bin/bash
 
-WIDTH=1440
-HEIGHT=900
-NOTEWIDTH=1000
-NOTEX=16
-STATWIDTH=376
-STATX=1048
-TOPY=36
+# put this (but ur values) in ~/status/env.sh
+# and make it executable!
+#export WIDTH=1440
+#export HEIGHT=900
+#export NOTEWIDTH=1000
+#export NOTEX=16
+#export STATWIDTH=376
+#export STATX=1048
+#export TOPY=36
+#export DYNAMICBG=true
+
+source ~/status/env.sh
 
 genbg() {
 	# add notes to background
@@ -77,10 +82,12 @@ while true; do
 	# generate main status bar
 	OUT=$'\r\033[2J\033[1;33m'$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | sed s/ume//)" | "$(ip addr | grep '^[0-9]*:' | tail -n 1 | awk '{ print $2 }')" "$(ip addr | grep 'inet ' | tail -n 1 | awk '{ print $2 }')" | "$(free -h | awk 'FNR == 2 { print $3 }')" | "$(($(cat /sys/class/power_supply/BAT0/charge_now) * 100 / $(cat /sys/class/power_supply/BAT0/charge_full)))"% "$(cat /sys/class/power_supply/BAT0/status | head -c 3)" | "$(date +'%Y-%m-%d %T')
 	echo -n $OUT
-	if [ $cnt -eq 60 ]; then
-		genbg 2> /dev/null &
-		let cnt=0
+	if $DYNAMICBG ; then
+		if [ $cnt -eq 60 ]; then
+			genbg 2> /dev/null &
+			let cnt=0
+		fi
+		let cnt++
 	fi
-	let cnt++
 	sleep 1
 done
