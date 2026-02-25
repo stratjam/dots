@@ -57,7 +57,7 @@ prefer-no-csd
 
 spawn-at-startup "mako"
 spawn-at-startup "swww-daemon"
-spawn-sh-at-startup "foot -a'statusbar' ~/status/status.sh"
+spawn-sh-at-startup "foot -a'statusbar' '~/status/status.sh 2> /dev/null'"
 
 hotkey-overlay {
     skip-at-startup
