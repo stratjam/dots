@@ -80,7 +80,7 @@ echo -n $'\033[?25l'
 cnt=60
 while true; do
 	# generate main status bar
-	OUT=$'\r\033[2J\033[1;33m'$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | sed s/ume//)" | "$(ip addr | grep '^[0-9]*:' | tail -n 1 | awk '{ print $2 }')" "$(ip addr | grep 'inet ' | tail -n 1 | awk '{ print $2 }')" | "$(free -h | awk 'FNR == 2 { print $3 }')" | "$(($(cat /sys/class/power_supply/BAT0/charge_now) * 100 / $(cat /sys/class/power_supply/BAT0/charge_full)))"% "$(cat /sys/class/power_supply/BAT0/status | head -c 3)" | "$(date +'%Y-%m-%d %T')
+	OUT=$'\r\033[1;33m'$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | sed s/ume//)" | "$(ip addr | grep '^[0-9]*:' | tail -n 1 | awk '{ print $2 }')" "$(ip addr | grep 'inet ' | tail -n 1 | awk '{ print $2 }')" | "$(free -h | awk 'FNR == 2 { print $3 }')" | "$(($(cat /sys/class/power_supply/BAT0/charge_now) * 100 / $(cat /sys/class/power_supply/BAT0/charge_full)))"% "$(cat /sys/class/power_supply/BAT0/status | head -c 3)" | "$(date +'%Y-%m-%d %T')$'\033[0J'
 	echo -n $OUT
 	if $DYNAMICBG ; then
 		if [ $cnt -eq 60 ]; then
