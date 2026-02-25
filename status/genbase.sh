@@ -1,7 +1,6 @@
 #!/bin/bash
 
-WIDTH=1440
-HEIGHT=900
+source ~/status/env.sh
 
 magick -size ${WIDTH}x${HEIGHT} xc:black \
 	~/clownpiece.png -geometry +1110+390 \
