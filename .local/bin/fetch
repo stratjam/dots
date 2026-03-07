@@ -1,0 +1,10 @@
+#!/bin/sh
+
+clear
+fastfetch
+for f in /dev/tty*; do
+	if [[ -O $f ]]; then
+		fbsplash -s ~/lain.ppm > $f
+		return
+	fi
+done

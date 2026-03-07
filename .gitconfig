@@ -1,0 +1,5 @@
+[user]
+	email = strat@jamjar.ws
+	name = strat
+[core]
+	editor = nvim
