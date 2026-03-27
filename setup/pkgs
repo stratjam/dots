@@ -3,6 +3,7 @@ base
 bluez-openrc
 bluez-utils
 brightnessctl
+broadcom-wl
 btop
 connman-openrc
 cryptsetup
@@ -17,6 +18,7 @@ irssi
 jq
 ldns
 libnotify
+linux-firmware-intel
 lvm2
 mako
 man-db
@@ -26,7 +28,7 @@ niri
 nmap
 openbsd-netcat
 opendoas
-openssh
+openssh-openrc
 perl-image-exiftool
 pipewire-alsa
 radare2

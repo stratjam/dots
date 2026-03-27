@@ -1,16 +1,9 @@
-#
-# ~/.bashrc
-#
-
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
 export EDITOR=nvim
 export MANPAGER='nvim +Man!'
-
-# terminal-wakatime setup
-export PATH="$HOME/.wakatime:$PATH"
-eval "$(terminal-wakatime init)"
+export PATH=~/.local/bin:$PATH
 
 function lastret {
 	RET=$?
