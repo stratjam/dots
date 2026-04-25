@@ -1,12 +1,12 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
   "logo": {
-    "type": "small",
-    "source": "",
+    "type": "sixel",
+    "source": "~/clownpiece.png",
     "width": null,
-    "height": null,
+    "height": 8,
     "padding": {
-      "top": 1,
+      "top": 0,
       "right": 0
     },
     "color": {

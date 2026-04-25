@@ -71,7 +71,7 @@ genbg() {
 		-size ${STATWIDTH}x -fill "#ffd700" -pointsize 16 caption:@- -geometry +${STATX}+${TOPY} \
 		-composite /tmp/$USER-bg.png
 	# refresh
-	swww img /tmp/$USER-bg.png -t none
+	awww img /tmp/$USER-bg.png -t none
 }
 
 # hide cursor

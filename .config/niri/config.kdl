@@ -56,7 +56,7 @@ gestures {
 prefer-no-csd
 
 spawn-at-startup "mako"
-spawn-at-startup "swww-daemon"
+spawn-at-startup "awww-daemon"
 spawn-sh-at-startup "foot -a'statusbar' ~/status/run.sh"
 
 hotkey-overlay {
