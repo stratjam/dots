@@ -1,3 +1,0 @@
-#!/bin/ash
-
-ffmpeg -i $1 -pix_fmt bgra -f fbdev /dev/fb0 2> /dev/null

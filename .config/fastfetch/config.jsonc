@@ -20,7 +20,7 @@
     },
     {
       "type": "kernel",
-      "key": "{$1}Kern"
+      "key": "{$1}Krnl"
     },
     {
       "type": "host",
@@ -37,7 +37,7 @@
     "break",
     {
       "type": "shell",
-      "key": "{$1}Shell"
+      "key": "{$1}Shel"
     },
     {
       "type": "terminal",
@@ -60,7 +60,6 @@
       "type": "swap",
       "key": "{$1}Swap"
     },
-    "break",
     {
       "type": "disk",
       "key": "{$1}Disk"
@@ -76,9 +75,9 @@
     "break",
     {
       "type": "colors",
-      "paddingLeft": 18,
+      "paddingLeft": 0,
       "block": {
-        "width": 3,
+        "width": 4,
         "range": [
           0, 15
         ]
