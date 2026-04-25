@@ -4,7 +4,7 @@
     "type": "sixel",
     "source": "~/clownpiece.png",
     "width": null,
-    "height": 8,
+    "height": 9,
     "padding": {
       "top": 0,
       "right": 0
@@ -42,6 +42,11 @@
     {
       "type": "custom",
       "format": "{#1}+"
+    },
+    {
+      "type": "os",
+      "key": "{#yellow}|{#magenta}OS",
+      "format": "{name}"
     },
     {
       "type": "packages",
